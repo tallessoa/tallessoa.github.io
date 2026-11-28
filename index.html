@@ -8,60 +8,122 @@
 <meta property="og:title" content="Talles · Desenvolvedor de jogos e sistemas">
 <meta property="og:image" content="https://tallessoa.github.io/talles.jpg">
 <link rel="icon" href="talles-avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0f1a;--card:#161a2b;--line:#262b45;--text:#eef0f8;--muted:#9aa1bf;--a1:#ff3d7f;--a2:#ffb627;--a3:#3dd6ff}
-*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
-background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(255,61,127,.18),transparent 60%),radial-gradient(50rem 30rem at -10% 20%,rgba(61,214,255,.12),transparent 60%)}
-main{max-width:960px;margin:0 auto;padding:56px 16px 40px}
-a{color:inherit}
-.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
-.foto{width:300px;aspect-ratio:4/5;height:auto;border-radius:24px;object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 70px rgba(255,61,127,.25)}
-.quem{display:flex;align-items:center;gap:12px;margin-top:6px}
-.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;padding:2px;background:linear-gradient(135deg,var(--a1),var(--a2),var(--a3))}
-.hero .quem div{flex:none;min-width:0}.quem b{display:block;line-height:1.2}.quem small{color:var(--muted)}
-.hero div{flex:1;min-width:260px}
-.tag{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a2);font-weight:700}
-h1{font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.05;margin:6px 0 10px}
-h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bio{color:var(--muted);font-size:1.1rem;max-width:38ch;margin-top:14px}
+:root{--bg:#262d3a;--bg2:#2c3443;--line:#3a4356;--text:#e9edf3;--muted:#9aa4b5;--blue:#0aa2f5;--blue2:#0b8fd8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.logo,nav,.menu{font-family:Abel,system-ui,sans-serif;font-weight:400}
+
+/* topo */
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:22px 24px}
+.logo{font-size:1.6rem;letter-spacing:.02em}.logo b{color:var(--blue);font-weight:400}
+.topo{display:flex;align-items:center;gap:28px}
+nav{display:flex;gap:22px;font-size:1rem}
+nav a{opacity:.85}nav a:hover{opacity:1;color:var(--blue)}
+.burger{width:40px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-content:center;gap:6px}
+.burger span{display:block;width:24px;height:2px;background:var(--text)}
+.burger span:nth-child(2){width:16px;justify-self:end}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+background:var(--bg) url(hero.jpg) right 8% bottom/auto 100% no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 30%,rgba(38,45,58,.55) 55%,rgba(38,45,58,0) 75%),linear-gradient(0deg,var(--bg) 0,rgba(38,45,58,0) 25%)}
+.hero .conteudo{position:relative;max-width:1120px;width:100%;margin:0 auto;padding:120px 24px 80px}
+.hero .texto{max-width:540px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,3.6rem);line-height:1.15}
+.hero h1 b{font-weight:400;color:var(--blue)}
+.quem{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--blue)}
+.quem strong{display:block;font-weight:500;line-height:1.2}.quem small{color:var(--muted)}
+.bio{color:var(--muted);font-size:1.05rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
-.btn{display:inline-block;margin-top:22px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--a1),#ff6a3d);color:#fff}
-.btn:hover,.btn:focus-visible{filter:brightness(1.1)}
-h2{font-size:1.4rem;margin:64px 0 18px}
-.jogo{display:grid;grid-template-columns:1.2fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.jogo img.capa{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
-.jogo .info{padding:28px}
+.chips span{border:1px solid var(--line);border-radius:3px;padding:3px 12px;font-size:.85rem;color:var(--muted)}
+.btn{display:inline-block;margin-top:28px;padding:12px 30px;background:var(--blue);color:#fff;font-weight:500;border-radius:3px;letter-spacing:.04em}
+.btn:hover,.btn:focus-visible{background:var(--blue2)}
+
+/* seções */
+section.bloco{max-width:1120px;margin:0 auto;padding:80px 24px 0}
+.bloco h2{font-size:2rem;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.bloco h2::after{content:"";height:2px;width:60px;background:var(--blue)}
+.jogo{display:grid;grid-template-columns:1.2fr 1fr;background:var(--bg2);border:1px solid var(--line)}
+.jogo img.capa{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.jogo .info{padding:32px}
 .titulo{display:flex;gap:14px;align-items:center}
-.titulo img{width:56px;height:56px;border-radius:14px}
-.titulo h3{font-size:1.25rem;line-height:1.2}
-.titulo small{color:var(--a3);font-weight:600}
+.titulo img{width:56px;height:56px;border-radius:12px}
+.titulo h3{font-size:1.45rem;line-height:1.2}
+.titulo small{color:var(--blue);font-weight:400}
 .jogo p{color:var(--muted);margin-top:14px}
-.jogo ul{margin:14px 0 0;padding-left:18px;color:var(--muted)}
-.servicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.servicos div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.servicos b{display:block;margin-bottom:4px}
+.jogo ul{margin:14px 0 0 18px;color:var(--muted)}
+.servicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.servicos div{background:var(--bg2);padding:28px}
+.servicos h3{font-size:1.3rem;margin-bottom:6px}.servicos h3::before{content:"";display:block;width:28px;height:2px;background:var(--blue);margin-bottom:14px}
 .servicos p{color:var(--muted);font-size:.95rem}
-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--muted);font-size:.9rem}
-footer a{color:var(--muted)}
-@media (max-width:700px){.hero{gap:24px;text-align:center;justify-content:center}.foto{width:min(260px,80vw)}.quem{justify-content:center;text-align:left}.bio{margin:14px auto 0}.chips{justify-content:center}.jogo{grid-template-columns:1fr}.jogo img.capa{min-height:180px;max-height:240px}main{padding-top:36px}}
+footer{max-width:1120px;margin:80px auto 0;padding:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+footer a:hover{color:var(--blue)}
+
+/* menu lateral */
+.menu{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(320px,86vw);background:var(--blue);color:#fff;padding:28px 32px;display:flex;flex-direction:column;
+transform:translateX(100%);transition:transform .35s ease;visibility:hidden}
+.menu.aberto{transform:none;visibility:visible}
+.fechar{align-self:flex-end;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:none;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.menu ul{list-style:none;margin-top:24px}
+.menu li a{display:block;padding:9px 0;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;position:relative}
+.menu li a:hover,.menu li a.ativo{color:#0d2a40}
+.menu li a.ativo::after{content:"";position:absolute;left:70px;right:-32px;top:50%;height:2px;background:#0d2a40}
+.menu .rodape{margin-top:auto;font-size:.85rem;opacity:.9;font-family:Roboto,sans-serif}
+.menu .rodape a{text-decoration:underline}
+.sombra{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .35s}
+.sombra.aberto{opacity:1;pointer-events:auto}
+
+@media (max-width:760px){
+  nav{display:none}
+  .hero{align-items:flex-end;background-position:center 56px;background-size:auto 72%}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 40%,rgba(38,45,58,.6) 58%,rgba(38,45,58,0) 75%)}
+  .hero .conteudo{padding:0 20px 56px}
+  .jogo{grid-template-columns:1fr}.jogo img.capa{min-height:180px;max-height:240px}
+  section.bloco{padding:64px 20px 0}
+}
+@media (prefers-reduced-motion:reduce){.menu,.sombra{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <img class="foto" src="talles.jpg" alt="Foto de Talles" width="300" height="375">
-    <div>
-      <span class="tag">Desenvolvedor independente</span>
-      <h1>Olá, eu sou <span>Talles</span></h1>
-      <div class="quem"><img class="avatar" src="talles-avatar.jpg" alt="" width="52" height="52"><div><b>Talles</b><small>Desenvolvedor de jogos e sistemas</small></div></div>
-      <p class="bio">Desenvolvo jogos e sistemas para celular e web, do código à publicação na loja.</p>
-      <div class="chips"><span>Jogos mobile</span><span>Android</span><span>Web</span><span>Sistemas sob medida</span></div>
-      <a class="btn" href="https://github.com/tallessoa/tallessoa.github.io/issues">Fale comigo</a>
-    </div>
-  </section>
+<header>
+  <a class="logo" href="#inicio">Talles<b>.</b></a>
+  <div class="topo">
+    <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#jogo">Meu jogo</a><a href="#servicos">Serviços</a><a href="https://github.com/tallessoa/tallessoa.github.io/issues">Contato</a></nav>
+    <button class="burger" id="abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
+<aside class="menu" id="menu" aria-label="Menu">
+  <button class="fechar" id="fechar" aria-label="Fechar menu">×</button>
+  <ul>
+    <li><a class="ativo" href="#inicio">Início</a></li>
+    <li><a href="#jogo">Meu jogo</a></li>
+    <li><a href="#servicos">O que eu faço</a></li>
+    <li><a href="https://github.com/tallessoa/tallessoa.github.io/issues">Contato</a></li>
+    <li><a href="privacidade.html">Privacidade</a></li>
+  </ul>
+  <div class="rodape">Desenvolvedor de jogos e sistemas.<br>© 2026 Talles · <a href="https://github.com/tallessoa">GitHub</a></div>
+</aside>
+<div class="sombra" id="sombra"></div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="conteudo"><div class="texto">
+    <h1>Olá! Eu sou <b>Talles</b><br>Vamos criar algo juntos?</h1>
+    <div class="quem"><img class="avatar" src="talles-avatar.jpg" alt="" width="48" height="48"><div><strong>Talles</strong><small>Desenvolvedor de jogos e sistemas</small></div></div>
+    <p class="bio">Desenvolvo jogos e sistemas para celular e web, do código à publicação na loja.</p>
+    <div class="chips"><span>Jogos mobile</span><span>Android</span><span>Web</span><span>Sistemas sob medida</span></div>
+    <a class="btn" href="https://github.com/tallessoa/tallessoa.github.io/issues">Fale comigo</a>
+  </div></div>
+</section>
+
+<section class="bloco" id="jogo">
   <h2>Meu jogo</h2>
   <article class="jogo">
     <img class="capa" src="racha-arena.jpg" alt="Arena do jogo Racha de Som" loading="lazy">
@@ -74,18 +136,29 @@ footer a{color:var(--muted)}
       <ul><li>Mais de 200 rivais para vencer</li><li>Recompensas diárias</li><li>Feito para celular</li></ul>
     </div>
   </article>
+</section>
 
+<section class="bloco" id="servicos">
   <h2>O que eu faço</h2>
-  <section class="servicos">
-    <div><b>Jogos</b><p>Jogos casuais para Android e navegador, com monetização e publicação.</p></div>
-    <div><b>Sistemas</b><p>Aplicações web e ferramentas sob medida para empresas e negócios.</p></div>
-    <div><b>Apps</b><p>Aplicativos móveis do protótipo à loja.</p></div>
-  </section>
-
-  <footer>
-    <span>© 2026 Talles</span>
-    <span><a href="privacidade.html">Política de Privacidade</a> · <a href="https://github.com/tallessoa">GitHub</a></span>
-  </footer>
+  <div class="servicos">
+    <div><h3>Jogos</h3><p>Jogos casuais para Android e navegador, com monetização e publicação.</p></div>
+    <div><h3>Sistemas</h3><p>Aplicações web e ferramentas sob medida para empresas e negócios.</p></div>
+    <div><h3>Apps</h3><p>Aplicativos móveis do protótipo à loja.</p></div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <span>© 2026 Talles</span>
+  <span><a href="privacidade.html">Política de Privacidade</a> · <a href="https://github.com/tallessoa">GitHub</a></span>
+</footer>
+
+<script>
+const m=document.getElementById('menu'),s=document.getElementById('sombra'),b=document.getElementById('abrir');
+function menu(abrir){m.classList.toggle('aberto',abrir);s.classList.toggle('aberto',abrir);b.setAttribute('aria-expanded',abrir);if(abrir)m.querySelector('a').focus();}
+b.onclick=()=>menu(true);document.getElementById('fechar').onclick=s.onclick=()=>menu(false);
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+</script>
 </body>
 </html>
