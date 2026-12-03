@@ -80,6 +80,7 @@ footer a:hover{color:#fff}
   .grade{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body id="topo">
@@ -133,8 +134,13 @@ footer a:hover{color:#fff}
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 Talles</span>
+  <span>© 2026 Talles · Todos os direitos reservados</span>
   <nav aria-label="Rodapé"><a href="#trabalhos">trabalhos</a><a href="#contato">contato</a><a href="privacidade.html">privacidade</a><a href="termos.html">termos</a><a href="https://instagram.com/tallessoa">instagram @tallessoa</a><a href="#topo">voltar ao topo ↑</a></nav>
 </div></footer>
+<script>
+/* light deterrent only: stops the browser's save/drag menu on images; the files stay reachable by URL */
+document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+</script>
 </body>
 </html>

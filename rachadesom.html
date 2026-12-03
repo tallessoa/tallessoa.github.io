@@ -132,6 +132,7 @@ footer a{margin:0 8px}
   .hero-fone img{border-radius:20px;aspect-ratio:9/16;object-fit:cover;width:100%}
 }
 @media (prefers-reduced-motion:reduce){.gplay{transition:none}}
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -196,6 +197,7 @@ footer a{margin:0 8px}
 </main>
 
 <footer>
+  <span>© 2026 Talles · Todos os direitos reservados</span><br>
   <a href="./">Talles</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="excluir-conta.html">Excluir conta</a>
 </footer>
 
@@ -216,6 +218,11 @@ footer a{margin:0 8px}
     }, function () {});
   });
 })();
+</script>
+<script>
+/* light deterrent only: stops the browser's save/drag menu on images; the files stay reachable by URL */
+document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
 </script>
 </body>
 </html>
