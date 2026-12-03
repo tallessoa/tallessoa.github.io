@@ -99,18 +99,21 @@ footer a{margin:0 8px}
 @media (min-width:760px){.prints ul{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
 @media (max-width:999px){
   /* mobile: logo, then the download button right under it, cars, then the text over the crowd */
-  .hero{justify-content:flex-start;gap:16px}
+  /* hero is exactly as tall as the portrait art (900x1612), so no empty band appears on tall phones */
+  .hero{justify-content:flex-start;gap:16px;min-height:179vw;padding-bottom:28px}
+  .hero picture img{object-position:50% 0}
+  .hero::after{background:linear-gradient(to bottom,rgba(13,6,32,.3),transparent 25%,transparent 72%,rgba(13,6,32,.75) 92%,var(--night))}
   .acao{display:contents}
   .logo{order:1}
   .acao .gplay{order:2}
   .convite{order:3}
   .acao h1{order:4;margin-top:auto}
   .acao .sub{order:5}
-  .gplay{gap:10px;padding:8px 18px 8px 14px;border-radius:12px}
-  .gplay svg{width:24px;height:27px}
-  .gplay small{font-size:10px}
-  .gplay b{font-size:19px}
-  .acao .gplay{margin-top:-14px}
+  .gplay{gap:11px;padding:8px 20px 8px 15px;border-radius:13px}
+  .gplay svg{width:clamp(27px,5.4vw,40px);height:auto}
+  .gplay small{font-size:clamp(10px,1.9vw,13px)}
+  .gplay b{font-size:clamp(21px,4.5vw,32px)}
+  .acao .gplay{margin-top:-20px}
 }
 /* hero side phone only exists on wide screens */
 .hero-fone{display:none}
