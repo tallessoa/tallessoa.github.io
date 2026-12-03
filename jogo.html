@@ -20,8 +20,8 @@ img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
 a{color:inherit}
 
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  gap:24px;text-align:center;isolation:isolate;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
+.hero{position:relative;min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:24px;text-align:center;isolation:isolate;overflow:hidden;padding:20px 16px 40px}
 .hero picture{position:absolute;inset:0;z-index:-2}
 .hero picture img{width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
@@ -51,15 +51,24 @@ a{color:inherit}
 .prints img{border-radius:22px;border:1px solid rgba(255,255,255,.14);aspect-ratio:9/16;object-fit:cover;width:100%}
 .prints p{margin-top:12px;color:var(--muted);font-size:15px}
 
+.topo{position:sticky;top:0;z-index:10;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 max(16px,calc((100% - 1200px)/2));background:rgba(9,4,22,.94);border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.topo .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 16px "Russo One",sans-serif}
+.topo .marca img{width:36px;height:36px;border-radius:9px}
+.topo nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}
+.topo nav a{text-decoration:none;color:#ddd}
+.topo nav a:hover{color:#fff}
+.topo nav .baixar{padding:8px 16px;border-radius:999px;background:#fff;color:var(--night)}
+@media (max-width:600px){.topo nav a:not(.baixar){display:none}}
 footer{text-align:center;padding:24px 16px 36px;font-size:13px;color:#9e92c0;border-top:1px solid rgba(255,255,255,.08)}
 footer a{margin:0 8px}
 
 @media (min-aspect-ratio:4/5){
-  /* wide screens: calm the busy art so the logo and button own the hero */
-  .hero{justify-content:center;gap:28px}
-  .hero::after{background:radial-gradient(ellipse 50% 60% at 50% 45%,rgba(13,6,32,.55),rgba(13,6,32,.7) 80%),
-    linear-gradient(to bottom,transparent 75%,var(--night))}
-  .logo{width:min(58vw,1000px,105vh)}
+  /* wide art: logo over the stage lights, cars stay clear in the middle, button over the crowd */
+  .hero{min-height:calc(100svh - 60px);padding-top:16px}
+  .hero::after{background:linear-gradient(to bottom,rgba(13,6,32,.25),transparent 30%,transparent 62%,rgba(13,6,32,.85) 90%,var(--night))}
+  .logo{width:min(38vw,600px,62vh)}
   .acao h1{font-size:clamp(24px,2vw,34px)}
 }
 @media (min-width:760px){.prints ul{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
@@ -67,6 +76,15 @@ footer a{margin:0 8px}
 </style>
 </head>
 <body>
+<div class="topo">
+  <a class="marca" href="jogo.html"><img src="convite/icone.png" alt="">Racha de Som</a>
+  <nav aria-label="Menu">
+    <a href="#prints">O jogo</a>
+    <a href="privacidade.html">Privacidade</a>
+    <a href="termos.html">Termos</a>
+    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.paredao.rachadesom" data-play>Baixar</a>
+  </nav>
+</div>
 <header class="hero">
   <picture>
     <source media="(min-aspect-ratio: 4/5)" srcset="jogo/fundo-pc.webp">
@@ -89,7 +107,7 @@ footer a{margin:0 8px}
   </div>
 </header>
 
-<main class="prints">
+<main class="prints" id="prints">
   <h2>Veja o jogo</h2>
   <ul>
     <li><img src="jogo/01-racha.webp" alt="Tela do racha de som" width="540" height="960" loading="lazy"><p>Acerte o tempo e puxe a galera no racha.</p></li>
