@@ -11,81 +11,59 @@
 <meta name="theme-color" content="#0d0620">
 <link rel="icon" href="convite/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#fff;--muted:#cfc4ea;--cyan:#29e7ff;--pink:#ff3fb4;--green:#3dff8f;--gold:#ffc83d;--night:#0d0620;--panel:#170c33}
+:root{--muted:#cfc4ea;--cyan:#29e7ff;--night:#0d0620}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--night);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body{background:var(--night);color:#fff;font-family:Poppins,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
 a{color:inherit}
-h2,h3,.btn-txt{font-family:"Russo One",sans-serif;font-weight:400}
 
-/* HERO */
-.hero{position:relative;min-height:max(100svh,250vw);display:flex;flex-direction:column;align-items:center;text-align:center;isolation:isolate;overflow:hidden;padding:0 16px 32px}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:24px;text-align:center;isolation:isolate;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
+.hero picture{position:absolute;inset:0;z-index:-2}
+.hero picture img{width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(to bottom,rgba(13,6,32,.55) 0%,rgba(13,6,32,0) 30%,rgba(13,6,32,0) 55%,rgba(13,6,32,.85) 85%,var(--night) 100%)}
-nav{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 15px "Russo One",sans-serif;text-shadow:0 2px 8px #000}
-.marca img{width:38px;height:38px;border-radius:10px}
-.nav-links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
-.nav-links a{text-decoration:none;text-shadow:0 2px 8px #000}
-.nav-links .pill{padding:8px 16px;border-radius:999px;background:#fff;color:var(--night);text-shadow:none}
-.logo{width:min(100%,720px);margin-top:1vh;
+  background:linear-gradient(to bottom,rgba(13,6,32,.35),rgba(13,6,32,0) 35%,rgba(13,6,32,.2) 60%,rgba(13,6,32,.92) 88%,var(--night))}
+.logo{width:min(100%,560px);
   -webkit-mask-image:radial-gradient(ellipse 54% 54% at 50% 48%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 54% 54% at 50% 48%,#000 70%,transparent 100%)}
-.hero-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:560px}
-.slogan{font:400 clamp(20px,5.2vw,32px)/1.2 "Russo One",sans-serif;text-shadow:0 3px 14px rgba(0,0,0,.9)}
-.slogan em{font-style:normal;color:var(--gold)}
-.hero-bottom p{color:#eee;font-size:15px;text-shadow:0 2px 10px #000}
+.acao{display:flex;flex-direction:column;align-items:center;gap:16px}
+.acao h1{font:400 clamp(20px,5vw,30px)/1.2 "Russo One",sans-serif;text-shadow:0 3px 14px rgba(0,0,0,.9)}
 
-/* invite code (only with ?c=) */
-.convite{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:12px 16px;border-radius:16px;
-  background:rgba(13,6,32,.78);border:2px dashed var(--cyan);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.convite small{width:100%;font-size:13px;color:var(--muted)}
-.convite strong{font:400 clamp(24px,7vw,32px) "Russo One",sans-serif;letter-spacing:.12em;color:var(--cyan);text-shadow:0 0 14px rgba(41,231,255,.6)}
+.convite{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:rgba(13,6,32,.8);border:2px dashed var(--cyan)}
+.convite small{font-size:13px;color:var(--muted);text-align:left;line-height:1.3}
+.convite strong{font:400 24px "Russo One",sans-serif;letter-spacing:.1em;color:var(--cyan)}
 .convite button{font:600 13px Poppins,sans-serif;border:0;border-radius:10px;padding:0 14px;min-height:40px;background:var(--cyan);color:var(--night);cursor:pointer}
 
 .gplay{display:inline-flex;align-items:center;gap:12px;padding:11px 24px 11px 18px;border-radius:14px;background:#000;color:#fff;text-decoration:none;
-  border:1px solid #8d8d8d;box-shadow:0 0 0 3px rgba(255,63,180,.25),0 0 30px rgba(41,231,255,.35);transition:transform .15s,box-shadow .15s}
-.gplay:hover,.gplay:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(255,63,180,.5),0 0 40px rgba(41,231,255,.55)}
+  border:1px solid #8d8d8d;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .15s}
+.gplay:hover,.gplay:focus-visible{transform:translateY(-2px)}
 .gplay svg{width:30px;height:33px;flex:none}
 .gplay small{display:block;font-size:11px;letter-spacing:.05em;line-height:1.1;text-align:left}
 .gplay b{display:block;font-size:23px;font-weight:600;line-height:1.1}
-.seta{margin-top:8px;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.12em}
 
-/* FEATURES */
-section{max-width:1100px;margin:0 auto;padding:56px 16px}
-.titulo-sec{text-align:center;font-size:clamp(24px,6vw,38px);line-height:1.15}
-.titulo-sec span{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub-sec{text-align:center;color:var(--muted);margin:10px auto 0;max-width:560px}
-.feature{display:grid;gap:28px;align-items:center;margin-top:56px}
-.feature .txt h3{font-size:clamp(22px,5vw,30px);line-height:1.2}
-.feature .txt h3 i{font-style:normal;color:var(--tom,var(--cyan))}
-.feature .txt p{color:var(--muted);margin-top:10px;font-size:16px}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:999px;margin-bottom:12px;
-  color:var(--tom,var(--cyan));border:1px solid currentColor}
-.fone{width:min(72vw,300px);margin:0 auto;border-radius:30px;padding:8px;background:linear-gradient(160deg,var(--tom,var(--cyan)),#2a1656 45%,var(--pink));
-  box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px color-mix(in srgb,var(--tom,var(--cyan)) 35%,transparent)}
-.fone img{border-radius:23px;aspect-ratio:9/16;object-fit:cover;width:100%}
-.galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;margin-top:36px}
-.galeria .fone{flex:0 0 min(62vw,240px);scroll-snap-align:center;margin:0}
+.prints{max-width:1000px;margin:0 auto;padding:48px 16px 56px}
+.prints h2{font:400 clamp(22px,5vw,30px) "Russo One",sans-serif;text-align:center}
+.prints ul{list-style:none;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,260px);gap:20px;
+  overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
+.prints li{scroll-snap-align:center;text-align:center}
+.prints img{border-radius:22px;border:1px solid rgba(255,255,255,.14);aspect-ratio:9/16;object-fit:cover;width:100%}
+.prints p{margin-top:12px;color:var(--muted);font-size:15px}
 
-.cta{text-align:center;padding:64px 16px 72px;background:radial-gradient(ellipse at 50% 0%,rgba(255,63,180,.25),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(41,231,255,.18),transparent 60%)}
-.cta .logo{width:min(100%,460px);margin:0 auto 20px}
-footer{text-align:center;padding:28px 16px 40px;font-size:13px;color:#9e92c0;border-top:1px solid rgba(255,255,255,.08)}
+footer{text-align:center;padding:24px 16px 36px;font-size:13px;color:#9e92c0;border-top:1px solid rgba(255,255,255,.08)}
 footer a{margin:0 8px}
 
-@media (min-width:860px){
-  .hero{padding-bottom:48px;min-height:100svh}
-  .logo{width:min(40vw,640px);margin-top:0}
-  .hero picture img{object-position:50% 0}
-  .feature{grid-template-columns:1fr 1fr;gap:56px}
-  .feature.inv .fone{order:2}
-  .galeria{justify-content:center;overflow:visible}
+@media (min-aspect-ratio:4/5){
+  /* wide screens: calm the busy art so the logo and button own the hero */
+  .hero{justify-content:center;gap:28px}
+  .hero::after{background:radial-gradient(ellipse 50% 60% at 50% 45%,rgba(13,6,32,.55),rgba(13,6,32,.7) 80%),
+    linear-gradient(to bottom,transparent 75%,var(--night))}
+  .logo{width:min(58vw,1000px,105vh)}
+  .acao h1{font-size:clamp(24px,2vw,34px)}
 }
-@media (max-width:520px){.nav-links a:not(.pill){display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gplay{transition:none}}
+@media (min-width:760px){.prints ul{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
+@media (prefers-reduced-motion:reduce){.gplay{transition:none}}
 </style>
 </head>
 <body>
@@ -94,82 +72,30 @@ footer a{margin:0 8px}
     <source media="(min-aspect-ratio: 4/5)" srcset="jogo/fundo-pc.webp">
     <img src="jogo/fundo-celular.webp" alt="" fetchpriority="high">
   </picture>
-  <nav>
-    <a class="marca" href="./"><img src="convite/icone.png" alt="">Racha de Som</a>
-    <div class="nav-links">
-      <a href="#jogo">O jogo</a>
-      <a href="#prints">Imagens</a>
-      <a class="pill" href="https://play.google.com/store/apps/details?id=com.paredao.rachadesom" data-play>Baixar</a>
-    </div>
-  </nav>
 
   <img class="logo" src="jogo/logo.webp" alt="Racha de Som: Lendas do Paredão" width="1400" height="683">
 
-  <div class="hero-bottom">
-    <h1 class="slogan" id="chamada">Aumenta o som que o <em>racha</em> vai começar!</h1>
-    <p>Monte seu paredão em 3D, pinte o carro e vença os rachas de som com os amigos.</p>
+  <div class="acao">
+    <h1>Monte seu paredão e vença o racha!</h1>
     <div class="convite" id="convite" hidden>
-      <small>Seu amigo te chamou! Código de convite:</small>
+      <small>Código do<br>seu amigo</small>
       <strong id="codigo"></strong>
       <button type="button" id="copiar">Copiar</button>
-      <small>Crie sua conta e use o código em <b>Ajustes &gt; Conta</b>.</small>
     </div>
     <a class="gplay" href="https://play.google.com/store/apps/details?id=com.paredao.rachadesom" data-play aria-label="Baixar no Google Play">
       <svg viewBox="0 0 30 33" aria-hidden="true"><path fill="#00d7fe" d="M1.2.6 16.4 16 1.2 31.5c-.4-.3-.6-.8-.6-1.4V2C.6 1.4.8.9 1.2.6Z"/><path fill="#ffce00" d="m21.5 21.1-5.1-5.1 5.1-5.1 6.1 3.5c1.7 1 1.7 2.5 0 3.4l-6.1 3.3Z"/><path fill="#ff3a44" d="M21.5 21.1 16.4 16 1.2 31.5c.6.6 1.5.6 2.6 0l17.7-10.4Z"/><path fill="#00f076" d="M21.5 10.9 3.8.5C2.7-.1 1.8 0 1.2.6L16.4 16l5.1-5.1Z"/></svg>
       <span><small>DISPONÍVEL NO</small><b>Google Play</b></span>
     </a>
-    <a class="seta" href="#jogo">CONHEÇA O JOGO ↓</a>
   </div>
 </header>
 
-<main>
-  <section id="jogo">
-    <h2 class="titulo-sec">O <span>paredão</span> mais forte da cidade é o seu</h2>
-    <p class="sub-sec">Mais de 25 carros, do Golzão às picapes e à carretinha de som. Grátis para jogar.</p>
-
-    <div class="feature" style="--tom:var(--cyan)">
-      <div class="fone"><img src="jogo/01-racha.webp" alt="Tela do racha de som" width="540" height="960" loading="lazy"></div>
-      <div class="txt"><span class="tag">RACHA</span><h3>Acerte o tempo e <i>puxe a galera</i></h3>
-        <p>Na batalha, acerte o centro da barra no tempo certo para a galera vir para o seu lado. Pegue os itens que caem do céu e solte o BOOST na hora decisiva.</p></div>
-    </div>
-
-    <div class="feature inv" style="--tom:var(--pink)">
-      <div class="fone"><img src="jogo/04-paredao-3d.webp" alt="Paredão montado em 3D na caçamba" width="540" height="960" loading="lazy"></div>
-      <div class="txt"><span class="tag">PAREDÃO 3D</span><h3>Monte o som <i>peça por peça</i></h3>
-        <p>Alto-falantes, subwoofers, cornetas, módulos e baterias crescem em 3D dentro do porta-malas. Suportes cromados, dourados ou camaleão, LED, acrílico e placa com o seu nome.</p></div>
-    </div>
-
-    <div class="feature" style="--tom:var(--gold)">
-      <div class="fone"><img src="jogo/05-loja.webp" alt="Loja do jogo" width="540" height="960" loading="lazy"></div>
-      <div class="txt"><span class="tag">LOJA</span><h3>Carros, peças e <i>pinturas</i></h3>
-        <p>Todo carro sai da fábrica cinza. Escolha a cor original de cada modelo ou pinturas especiais como neon, roxo e vermelho.</p></div>
-    </div>
-
-    <div class="feature inv" style="--tom:var(--green)">
-      <div class="fone"><img src="jogo/06-arena-online.webp" alt="Arena Online com amigos" width="540" height="960" loading="lazy"></div>
-      <div class="txt"><span class="tag">ARENA ONLINE</span><h3>Desafie os <i>amigos</i></h3>
-        <p>Escolha seu nome de jogador, adicione amigos, desafie o carro deles e troque peças. Convide a galera e ganhe $ 10.000 por amigo.</p></div>
-    </div>
-  </section>
-
-  <section id="prints">
-    <h2 class="titulo-sec">Veja o <span>jogo</span></h2>
-    <div class="galeria">
-      <div class="fone" style="--tom:var(--cyan)"><img src="jogo/03-garagem.webp" alt="Garagem" width="540" height="960" loading="lazy"></div>
-      <div class="fone" style="--tom:var(--gold)"><img src="jogo/02-vitoria.webp" alt="Tela de vitória" width="540" height="960" loading="lazy"></div>
-      <div class="fone" style="--tom:var(--pink)"><img src="jogo/01-racha.webp" alt="Racha" width="540" height="960" loading="lazy"></div>
-    </div>
-  </section>
-
-  <div class="cta">
-    <img class="logo" src="jogo/logo.webp" alt="" width="1400" height="683" loading="lazy">
-    <h2 class="titulo-sec">Bora pro racha?</h2>
-    <p class="sub-sec" style="margin-bottom:22px">Baixe grátis e monte o seu paredão.</p>
-    <a class="gplay" href="https://play.google.com/store/apps/details?id=com.paredao.rachadesom" data-play aria-label="Baixar no Google Play">
-      <svg viewBox="0 0 30 33" aria-hidden="true"><path fill="#00d7fe" d="M1.2.6 16.4 16 1.2 31.5c-.4-.3-.6-.8-.6-1.4V2C.6 1.4.8.9 1.2.6Z"/><path fill="#ffce00" d="m21.5 21.1-5.1-5.1 5.1-5.1 6.1 3.5c1.7 1 1.7 2.5 0 3.4l-6.1 3.3Z"/><path fill="#ff3a44" d="M21.5 21.1 16.4 16 1.2 31.5c.6.6 1.5.6 2.6 0l17.7-10.4Z"/><path fill="#00f076" d="M21.5 10.9 3.8.5C2.7-.1 1.8 0 1.2.6L16.4 16l5.1-5.1Z"/></svg>
-      <span><small>DISPONÍVEL NO</small><b>Google Play</b></span>
-    </a>
-  </div>
+<main class="prints">
+  <h2>Veja o jogo</h2>
+  <ul>
+    <li><img src="jogo/01-racha.webp" alt="Tela do racha de som" width="540" height="960" loading="lazy"><p>Acerte o tempo e puxe a galera no racha.</p></li>
+    <li><img src="jogo/04-paredao-3d.webp" alt="Paredão montado em 3D" width="540" height="960" loading="lazy"><p>Monte o paredão em 3D, peça por peça.</p></li>
+    <li><img src="jogo/06-arena-online.webp" alt="Arena Online" width="540" height="960" loading="lazy"><p>Desafie e troque peças com os amigos.</p></li>
+  </ul>
 </main>
 
 <footer>
