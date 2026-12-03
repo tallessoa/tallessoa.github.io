@@ -46,13 +46,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.08);transform:translateY(-3px)}
 .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.rotulo{position:absolute;left:12px;right:12px;top:14px;background:#fff;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px;font-family:Lora,serif;font-size:.95rem;line-height:1.3}
 .rotulo img{width:28px;height:28px;border-radius:6px;flex:none}
+.card-titulo{font:400 1rem Lora,serif;color:#333;padding:12px 6px 0;display:flex;align-items:center;gap:8px}
+.card-icone{width:24px;height:24px;border-radius:6px;flex:none}
 .card .tag{display:block;padding:12px 6px 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .card .desc{padding:0 6px 6px;font-size:.88rem;color:#666}
 /* miniaturas desenhadas em CSS */
-.janela{position:absolute;inset:0;background:#1e2430;padding:64px 18px 18px;font-family:"Fira Code",monospace;font-size:.78rem;line-height:1.7;color:#8fa3bf;white-space:pre}
-.janela b{color:#7fd1ae;font-weight:400}.janela i{color:#f2c14e;font-style:normal}
 .cel{position:absolute;inset:0;background:linear-gradient(135deg,#ffb36b,#e24b3b);display:grid;place-items:center;padding-top:44px}
 .cel div{width:30%;aspect-ratio:9/18;border:5px solid #1a1a1a;border-radius:16px;background:#fff;display:grid;grid-template-rows:repeat(4,1fr);gap:6px;padding:10px 8px}
 .cel span{background:#eee;border-radius:4px}.cel span:first-child{background:#7fb7be}
@@ -103,23 +102,23 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 <section class="trabalhos" id="trabalhos"><div class="wrap">
   <h2 class="titulo-sec">Alguns dos meus trabalhos</h2>
   <div class="grade">
-    <article class="card" aria-label="Gestão para restauração, em breve">
-      <div class="thumb" style="background:#03060d"><img src="gestao-restauracao.jpg" alt="Painel do sistema de gestão para restaurantes com custo técnico, food cost e margem bruta" loading="lazy" style="object-fit:contain"></div>
-      <h3 style="font:400 1rem Lora,serif;padding:12px 6px 0">Gestão para restauração</h3>
-      <span class="tag">Sistemas · web · app <em style="font-style:normal;color:#120b24;background:#fff;border:1px solid #d6d6d6;border-radius:999px;padding:1px 8px;margin-left:6px;letter-spacing:.04em;text-transform:none">Em breve</em></span>
-      <p class="desc">Sistema de gestão completo para bares e restaurantes.</p>
+    <article class="card" aria-label="Sistema de gestão para restaurantes e bares, em breve">
+      <div class="thumb" style="background:#050714"><img src="gestao-sistema.jpg" alt="Painel do sistema de gestão para restaurantes com custo técnico, food cost e margem bruta" loading="lazy" style="object-fit:contain"></div>
+      <div class="texto" style="background:#fff;color:#333;padding:0 0 4px">
+        <h3 class="card-titulo">Sistema de gestão para restaurantes e bares</h3>
+        <span class="tag" style="color:#888">Sistemas · web · app <em style="font-style:normal;color:#120b24;background:#fff;border:1px solid #d6d6d6;border-radius:999px;padding:1px 8px;margin-left:6px;letter-spacing:.04em;text-transform:none">Em breve</em></span>
+        <p class="desc" style="color:#666">Sistema de gestão completo para bares e restaurantes.</p>
+      </div>
     </article>
     <a class="card" href="rachadesom.html" style="color:inherit;text-decoration:none">
-      <div class="thumb"><img src="racha-card.jpg" alt="Logo Racha de Som: Lendas do Paredão com caixas de som e dois carros de paredão" loading="lazy"><div class="rotulo"><img src="convite/icone.png" alt="">Racha de Som: Lendas do Paredão</div></div>
+      <div class="thumb"><img src="racha-cena.jpg" alt="Arte do Racha de Som: Lendas do Paredão com caixas de som e dois carros de paredão" loading="lazy"></div>
+      <h3 class="card-titulo"><img src="convite/icone.png" alt="" class="card-icone">Racha de Som: Lendas do Paredão</h3>
       <span class="tag">Jogo · Android · Google Play</span>
       <p class="desc">Monte seu paredão em 3D, pinte o carro e desafie mais de 200 rivais em rachas de som com os amigos.</p>
     </a>
     <article class="card">
-      <div class="thumb"><div class="janela" aria-hidden="true"><b>function</b> pedido(cliente) {
-  <i>const</i> total = calcular();
-  salvar(cliente, total);
-  <b>return</b> recibo;
-}</div><div class="rotulo">Sistemas sob medida</div></div>
+      <div class="thumb"><img src="sistemas-sob-medida.jpg" alt="Ilustração de equipe montando sistemas sob medida com engrenagens, gráficos e telas de código" loading="lazy"></div>
+      <h3 class="card-titulo">Sistemas sob medida</h3>
       <span class="tag">Sistemas · web</span>
       <p class="desc">Aplicações web e ferramentas sob medida para empresas e negócios.</p>
     </article>
